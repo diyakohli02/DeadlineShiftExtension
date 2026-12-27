@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DeadlineShift</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+
+  <!-- Toast notification -->
+  <div id="toast" class="toast" role="alert" aria-live="polite"></div>
+
+
+
+  <!-- Main container -->
+  <div class="container">
+
+    <!-- Header -->
+    <header class="header">
+      <div class="header-brand">
+        <div class="brand-icon"><img src="icon.png" alt="DeadlineShift" style="width:100%;height:100%;object-fit:cover;border-radius:inherit;" /></div>
+        <div class="brand-text">
+          <h1 class="brand-name">DeadlineShift</h1>
+          <p class="brand-tagline">Offload your deadlines</p>
+        </div>
+      </div>
+
+    </header>
+
+    <!-- Form -->
+    <div class="form-card">
+      <div class="field-group">
+        <label for="input-event-name" class="field-label">Event Name</label>
+        <input id="input-event-name" type="text" class="field-input" placeholder="e.g. Submit thesis draft" maxlength="120" autocomplete="off" />
+      </div>
+
+      <div class="field-group">
+        <label for="input-deadline" class="field-label">Deadline</label>
+        <input id="input-deadline" type="datetime-local" class="field-input" />
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Remind me before</label>
+        <div class="pill-group" role="group" aria-label="Reminder times">
+          <button class="reminder-pill active" data-hours="72" type="button">72h</button>
+          <button class="reminder-pill active" data-hours="48" type="button">48h</button>
+          <button class="reminder-pill active" data-hours="24" type="button">24h</button>
+          <button class="reminder-pill" data-hours="12" type="button">12h</button>
+          <button class="reminder-pill active" data-hours="2" type="button">2h</button>
+          <button class="reminder-pill" data-hours="0.05" type="button">3m</button>
+        </div>
+      </div>
+
+      <button id="btn-submit" class="btn-submit" type="button">
+        <span id="btn-submit-spinner" class="spinner" style="display:none;"></span>
+        <span id="btn-submit-text">Save Deadline</span>
+      </button>
+    </div>
+
+    <!-- Events List -->
+    <div class="events-section">
+      <div class="events-header">
+        <span class="events-title">Upcoming Deadlines</span>
+        <button id="btn-refresh" class="btn-refresh" aria-label="Refresh events" title="Refresh">↻</button>
+      </div>
+      <div id="events-container" class="events-container">
+        <div class="empty-state">
+          <span class="empty-icon">🎯</span>
+          <span>No deadlines yet</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

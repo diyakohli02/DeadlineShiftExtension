@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "DeadlineShift",
+  "version": "1.0.0",
+  "description": "A cognitive offloader for deadlines — set it and forget it.",
+  "permissions": ["storage", "alarms", "notifications"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "128": "icon.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "icons": {
+    "128": "icon.png"
+  }
+}
